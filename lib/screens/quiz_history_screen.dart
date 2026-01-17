@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../controllers/quiz_history_controller.dart';
 import '../models/quiz_result_model.dart';
+import '../widgets/riwayat_stats_card.dart';
 
 class QuizHistoryScreen extends StatelessWidget {
   const QuizHistoryScreen({super.key});
@@ -534,37 +535,37 @@ class QuizHistoryScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildStatCard(
+                buildStatCard(
                   'Total Kuis',
                   '${stats['totalQuizzes'] ?? 0}',
                   Icons.quiz,
                   Colors.blue,
                 ),
-                _buildStatCard(
+                buildStatCard(
                   'Rata-rata Skor',
                   '${(stats['averageScore'] ?? 0.0).toStringAsFixed(1)}%',
                   Icons.trending_up,
                   Colors.purple,
                 ),
-                _buildStatCard(
+                buildStatCard(
                   'Lulus',
                   '${stats['totalPassed'] ?? 0}',
                   Icons.check_circle,
                   Colors.green,
                 ),
-                _buildStatCard(
+                buildStatCard(
                   'Tidak Lulus',
                   '${stats['totalFailed'] ?? 0}',
                   Icons.cancel,
                   Colors.red,
                 ),
-                _buildStatCard(
+                buildStatCard(
                   'Skor Terbaik',
                   '${(stats['bestScore'] ?? 0.0).toStringAsFixed(1)}%',
                   Icons.star,
                   Colors.amber,
                 ),
-                _buildStatCard(
+                buildStatCard(
                   'Skor Terburuk',
                   '${(stats['worstScore'] ?? 0.0).toStringAsFixed(1)}%',
                   Icons.trending_down,
@@ -588,54 +589,6 @@ class QuizHistoryScreen extends StatelessWidget {
           ],
         );
       }),
-    );
-  }
-
-  Widget _buildStatCard(
-    String label,
-    String value,
-    IconData icon,
-    Color color,
-  ) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, color: Colors.white, size: 24),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                ),
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
